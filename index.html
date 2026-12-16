@@ -114,6 +114,30 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 #form .porw .poinfo{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
 #form .porw .poinfo>span{display:inline;white-space:nowrap;font-size:13px}#form .porw .poinfo>span small{display:inline;margin-right:3px}#form .porw .poinfo>span i{font-style:normal}
 #form .porw .poinfo .phst2{margin-left:auto;padding:2px 8px;font-size:12px}
+.bar.phprb2{flex-wrap:nowrap!important;gap:8px;justify-content:flex-end}.phprb2 .grow{min-width:0;flex:1 1 0}.phprb2 button{flex:0 0 auto;white-space:nowrap;width:auto!important}
+#dpxw{position:fixed;inset:0;z-index:150;background:#fff;color:#111;overflow:auto;padding:0 12px 40px}
+#dpxw .dpxbar{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);z-index:2}
+#dpxw .dpxbar b{font-size:18px}
+#dpxw .dpxl{display:grid;gap:5px}
+#dpxw .dpxr{display:grid;grid-template-columns:minmax(0,1fr) 84px 22px;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+#dpxw .dpxn b{display:block;font-size:15px}#dpxw .dpxn small{color:var(--mute);font-size:12px}
+#dpxw .dpxq{width:100%;height:40px;font-size:17px;text-align:right;background:#fff;border:1.5px solid #adb5bd;border-radius:8px;padding:0 8px;box-sizing:border-box}
+#dpxw .dpxu{font-size:13px;color:var(--mute)}
+#dpxw details{margin-top:10px}
+#dpxw .dpxbot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+#dpxw .dpxask{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:8px}#dpxw .dpxask[hidden]{display:none}
+.phprb2 button{font-size:12.5px;padding:5px 7px}.bar.phprb2{gap:5px!important}
+@media print{#dpxw{display:none!important}}
+#dpxw .dpxsv{margin:8px 0 4px}#dpxw .dpxs{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-top:5px;background:#f8f9fa}#dpxw .dpxs.on{border-color:#2b8a3e;background:#ebfbee}#dpxw .dpxs button{min-height:34px;padding:4px 10px;font-size:13px}#dpxw .dpxs .dpxno{background:#c92a2a;color:#fff;border-color:#c92a2a}#dpxw .dpxs .dpxdel{padding:4px 8px}
+#dpxw .dpxt{font-weight:700;font-size:16px;margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}#dpxw .dpxt button{min-height:34px;padding:4px 10px;font-size:13px}
+#dpxw .dpxsv{border:2px solid #e8590c;border-radius:12px;overflow:hidden;background:#fff4e6;margin:10px 0 6px}
+#dpxw .dpxsv>summary{background:#e8590c;color:#fff;font-size:17px;font-weight:800;padding:12px 14px;list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer}
+#dpxw .dpxsv>summary::-webkit-details-marker{display:none}#dpxw .dpxsv>summary::before{content:none}
+#dpxw .dpxsv>summary::after{content:'▾';margin-left:auto;font-size:18px}#dpxw .dpxsv[open]>summary::after{content:'▴'}
+#dpxw .dpxsv>.dpxs,#dpxw .dpxsv>.s{margin:6px 8px}#dpxw .dpxsv>.dpxs:last-child,#dpxw .dpxsv>.s:last-child{margin-bottom:8px}#dpxw .dpxsv .dpxs{background:#fff}
+#dpxw .dpxnew{font-size:16px;padding:10px 16px}
+#dpxw .dpxcan{background:#f1f3f5;color:#495057;border-color:#dee2e6;margin-right:auto}
+#phprv .dpxsfp{margin:8px 0 10px;padding:6px 8px;border:1px solid #ddd;border-radius:6px;font-size:13px}
 </style>
 </head>
 <body>
@@ -917,6 +941,37 @@ const seedMenu=()=>{const c=seedC,cur=sCur(c),Ys=[...new Set([cur+1,cur,...seedQ
  ${seedBlock(c,Y)}</details>`};
 let phCF=null;let phPrAsk=false;
 const phBesD=()=>{const R=phRows(),G=new Map();R.forEach(o=>{const m=phEqK(o.k)||'#'+o.k;if(!G.has(m))G.set(m,[]);G.get(m).push(o)});const V=[...G.values()],f=l=>l.some(o=>o.cu.length);return{IN:V.filter(f),OUT:V.filter(l=>!f(l))}};
+const dpxKey=l=>l.map(o=>o.lbl).join(' = ');let dpxEd=null,dpxDel=null,dpxNew=false;
+const dpxList=()=>{const R=get('phdpx')||{};let L=Array.isArray(R.L)?R.L:[];if(!L.length&&R.q&&Object.keys(R.q).length)L=[{id:'d0',dt:R.dt||today(),q:R.q}];return L};
+const dpxRow=(l,dq,SV)=>{const k=dpxKey(l),T=phGT(l),c=(PTC[phFi0(l[0].k).ty||'']||['','#333'])[1],v=SV?(SV[k]!=null?SV[k]:''):(dq&&T.m?f1p(T.m):'');return `<div class="dpxr"><div class="dpxn"><b style="color:${c}">${esc(k)}</b><small>Besoin ${T.b?f1p(T.b)+' '+esc(T.u):'—'} · stock ${f1p(T.st)} ${esc(T.u)}</small></div><input class="dpxq" data-dpxk="${esc(k)}" data-dpxu="${esc(T.u)}" value="${esc(v)}" inputmode="decimal" autocomplete="off" placeholder="—"><span class="dpxu">${esc(T.u)}</span></div>`};
+const dpxShow=keepOpen=>{const D=phBesD(),L=dpxList(),E=dpxEd?L.find(x=>x.id===dpxEd):null,SV=E?E.q:null,old=$('dpxw'),st=old?old.scrollTop:0,wasOpen=keepOpen||(old&&old.querySelector('.dpxsv')&&old.querySelector('.dpxsv').open);if(old)old.remove();const d=document.createElement('div');d.id='dpxw';
+ const nq=x=>Object.values(x.q||{}).filter(v=>num(v)>0).length;
+ d.innerHTML=`<div class="dpxbar"><button type="button" data-dpx="x">✕ Fermer</button><b>💬 Demande de prix</b></div>
+ <details class="omore dpxsv" ${wasOpen?'open':''}><summary>📁 Demandes enregistrées (${L.length})</summary>${L.length?L.slice().reverse().map(x=>`<div class="dpxs${x.id===dpxEd?' on':''}"><span class="grow">Demande du <b>${esc(fd(x.dt))}</b> · ${nq(x)} produit${nq(x)>1?'s':''}</span>${dpxDel===x.id?`<span class="s">Supprimer ?</span><button type="button" class="dpxno" data-dpx="delok" data-id="${esc(x.id)}">Oui</button><button type="button" data-dpx="delno">Non</button>`:`<button type="button" data-dpx="ed" data-id="${esc(x.id)}">Ouvrir</button><button type="button" class="dpxdel" data-dpx="del" data-id="${esc(x.id)}" title="Supprimer">🗑</button>`}</div>`).join(''):'<div class="s">Aucune demande enregistrée.</div>'}</details>
+ ${!(E||dpxNew)?`<div class="dpxbot" style="justify-content:flex-start"><button type="button" class="pri dpxnew" data-dpx="new">✚ Nouvelle demande de prix</button></div>`:`<div class="dpxt">${E?`✎ Demande du ${esc(fd(E.dt))} <button type="button" data-dpx="new">+ Nouvelle demande</button>`:'✚ Nouvelle demande'}</div>
+ <div class="s" style="margin:4px 0 8px">${E?'Modifiez les quantités puis enregistrez.':'Quantité proposée = ce qui manque (besoin − stock). Touchez une case pour la changer.'}</div>
+ <div class="dpxl">${D.IN.map(l=>dpxRow(l,1,SV)).join('')}</div>${D.OUT.length?`<details class="omore"><summary>Hors programme (${D.OUT.length})</summary><div class="dpxl">${D.OUT.map(l=>dpxRow(l,0,SV)).join('')}</div></details>`:''}
+ <div class="dpxbot"><button type="button" class="dpxcan" data-dpx="cancel">Annuler</button><button type="button" data-dpx="save">💾 Enregistrer ma demande de prix</button><button type="button" class="pri" data-dpx="ask">🖨️ Imprimer</button></div><div class="dpxask" hidden><span class="s">Format :</span><button type="button" data-dpx="xls">📊 Excel</button><button type="button" data-dpx="pdf">📄 PDF</button></div>`}`;
+ document.body.appendChild(d);d.scrollTop=st};
+const dpxSf=()=>{const Y=phCurY();return PSC.map(c=>{const m=num(phMg(c,Y)),t=phSf(c),b=t/(1+m/100);return[c,b,m,t]}).filter(r=>r[3]>0)};
+const dpxGet=()=>{const q={},L=[];document.querySelectorAll('#dpxw .dpxq').forEach(i=>{const v=i.value.trim();if(v!==''){q[i.dataset.dpxk]=v;if(num(v)>0)L.push([i.dataset.dpxk,v,i.dataset.dpxu])}});return{q,L}};
+const dpxPut=L=>{const o=get('phdpx')||{};put({k:'x',...o,id:'phdpx',del:0,L,q:null})};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-dpx]');if(!b)return;e.preventDefault();const a=b.dataset.dpx,id=b.dataset.id;
+ if(a==='open'){dpxEd=null;dpxDel=null;dpxNew=false;dpxShow(1);return}
+ if(a==='x'){const d=$('dpxw');if(d)d.remove();dpxEd=null;dpxDel=null;dpxNew=false;return}
+ if(a==='ask'){const x=document.querySelector('#dpxw .dpxask');if(x)x.hidden=!x.hidden;return}
+ if(a==='new'){dpxEd=null;dpxNew=true;dpxShow();$('dpxw').scrollTop=0;return}
+ if(a==='cancel'){dpxEd=null;dpxDel=null;dpxNew=false;dpxShow(1);$('dpxw').scrollTop=0;return}
+ if(a==='ed'){dpxEd=id;dpxDel=null;dpxShow(1);return}
+ if(a==='del'){dpxDel=id;dpxShow(1);return}
+ if(a==='delno'){dpxDel=null;dpxShow(1);return}
+ if(a==='delok'){dpxPut(dpxList().filter(x=>x.id!==id));if(dpxEd===id){dpxEd=null;dpxNew=false}dpxDel=null;dpxShow(1);toast('Demande supprimée');return}
+ const G=dpxGet();
+ if(a==='save'){if(!G.L.length){toast('Aucune quantité à enregistrer');return}const L=dpxList();if(dpxEd&&L.some(x=>x.id===dpxEd)){dpxPut(L.map(x=>x.id===dpxEd?{...x,q:G.q,dt:today()}:x));toast('Demande de prix modifiée')}else{dpxPut([...L,{id:nid(),dt:today(),q:G.q}]);toast('Demande de prix enregistrée')}dpxEd=null;dpxDel=null;dpxNew=false;dpxShow(1);$('dpxw').scrollTop=0;return}
+ const x=document.querySelector('#dpxw .dpxask');if(x)x.hidden=true;
+ if(!G.L.length){toast('Aucune quantité à demander');return}
+ if(a==='xls'){const L=[['Surfaces '+phCurY(),'Surface (ha)'],...dpxSf().map(r=>[r[0],f1p(r[1])]),[],['Produit','Quantité','Unité'],...G.L],txt='﻿'+L.map(r=>r.map(v=>phCsv(String(v))).join(';')).join('\n')+'\n',name='demande-prix-phyto-'+today()+'.csv',file=new File([txt],name,{type:'text/csv'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(er){if(er&&er.name==='AbortError')return}const A=document.createElement('a');A.href=URL.createObjectURL(file);A.download=name;document.body.appendChild(A);A.click();setTimeout(()=>{URL.revokeObjectURL(A.href);A.remove()},1000);return}
+ if(a==='pdf'){const old=$('phprv');if(old)old.remove();const d=document.createElement('div');d.id='phprv';d.innerHTML=`<div class="prvbar noprint"><button type="button" data-prv="x">✕ Fermer</button><span class="grow"></span><button type="button" class="pri" data-prv="p">🖨️ Imprimer / PDF</button></div><h2>Demande de prix · produits phyto</h2><div class="s">Le ${esc(fd(today()))}</div><div class="dpxsfp">Surfaces ${esc(phCurY())} : ${dpxSf().map(r=>`<b>${esc(r[0])}</b> ${f1p(r[1])} ha`).join(' · ')}</div><table><tr><th>Produit</th><th>Quantité souhaitée</th></tr>${G.L.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="n">${esc(r[1])} ${esc(r[2])}</td></tr>`).join('')}</table>`;document.body.appendChild(d);document.body.classList.add('prv');scrollTo(0,0)}});
 const phGT=l=>{const b=l.reduce((a,o)=>a+o.b,0),st=l.reduce((a,o)=>a+o.st,0),m=b-st;return{b,st,m:m>0.05?Math.ceil(m*10)/10:0,u:l[0].u}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-phpr],[data-prv]');if(!b)return;e.preventDefault();const a=b.dataset.phpr||('v'+b.dataset.prv);openC.add('phbes');
  if(a==='ask'||a==='no'){phPrAsk=a==='ask';render();return}
@@ -935,7 +990,7 @@ const phStockBlock=()=>{const R=phRows(),A=all('q').filter(q=>!isSeedQ(q)).sort(
  <div class="s" style="margin:6px 12px">Besoin = programme × surfaces prévisionnelles, moins ce qui est déjà passé. Stock = achats − passages.</div>
  <div class="phlg" style="margin:0 12px 6px">${['Herbicide','Fongicide','Insecticide','Régulateur','Adjuvant'].map(t=>`<span style="background:#fff;border:1px solid var(--line);color:${PTC[t][1]};border-left:4px solid ${PTC[t][1]}">${t}</span>`).join('')}</div>
  ${rows?`<div class="phcl">${rows}</div>`:'<div class="s">Aucun produit dans le programme.</div>'}${nHP?`<details class="omore phhp" data-ck="phhp" ${openC.has('phhp')?'open':''}><summary>Hors programme (${nHP} produit${nHP>1?'s':''})</summary><div class="phcl">${rowsHP}</div></details>`:''}</details>
- <div class="bar phprb2" style="margin:8px 0"><span class="grow"></span><button type="button" class="pri" data-pord="new">🧾 Commande</button>${phPrAsk?'':'<button type="button" data-phpr="ask">🖨️ Imprimer</button>'}</div>${phPrAsk?`<div class="phprb"><span class="s">Format :</span><button type="button" data-phpr="xls">📊 Excel</button><button type="button" data-phpr="pdf">📄 PDF</button><button type="button" data-phpr="no">Annuler</button></div>`:''}
+ <div class="bar phprb2" style="margin:8px 0"><span class="grow"></span><button type="button" data-dpx="open">💬 Demande de prix</button><button type="button" class="pri" data-pord="new">🧾 Commande</button>${phPrAsk?'':'<button type="button" data-phpr="ask">🖨️ Imprimer</button>'}</div>${phPrAsk?`<div class="phprb"><span class="s">Format :</span><button type="button" data-phpr="xls">📊 Excel</button><button type="button" data-phpr="pdf">📄 PDF</button><button type="button" data-phpr="no">Annuler</button></div>`:''}
  <details class="omore phach" data-ck="phach" ${openC.has('phach')?'open':''}><summary>Achats reçus (${A.length}) · ${eu(A.reduce((a,q)=>a+num(q.pu)*num(q.qte),0))}</summary>
  <div class="bar" style="margin:8px 0"><span class="grow"></span><button type="button" data-newq="1">+ Achat</button></div>
  ${A.length?`<div class="list">${A.map(q=>`<button type="button" class="it phq" data-edit="${esc(q.id)}"><span><b>${esc(q.prod)}</b> · ${f1(num(q.qte))} ${esc(q.un||unitP(q.prod))}<br><small>${fd(q.date)}</small>${q.four?' '+foTag(q.four):''}</span><span class="n">${num(q.pu)?f1(num(q.pu))+' €/'+esc(q.un||unitP(q.prod))+'<br><small>'+eu(num(q.pu)*num(q.qte))+'</small>':''}</span></button>`).join('')}</div>`:'<div class="s">Aucun achat pour l\'instant.</div>'}</details></div>`};
@@ -1047,7 +1102,7 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('[data-pfcop
  else if(d.newsale!=null){const L=all('s').filter(x=>x.ach).sort((a,b)=>(b.date||'').localeCompare(a.date||''));open({k:'s',cult:d.newsale,annee:vy,ach:L[0]?.ach||'',liv:'Moisson '+vy})}
  else if(d.newbil!=null){const c=d.newbil||CULTS.find(c=>!all('v').some(b=>b.annee==vy&&b.cult===c))||'Blé',cs=all('p').filter(p=>p.cult===c);open({k:'v',annee:vy,cult:c,surf:cs.length?String(surfOf(cs)).replace('.',','):'',rdt:'75',auto:'0'})}
  else if(d.newyear){const y=String(Math.max(new Date().getFullYear(),...all('v').map(b=>+b.annee||0))+1);const prev=all('v').filter(b=>b.annee==String(+y-1));const nb=(prev.length?prev.map(b=>b.cult):['Blé','Orge']).map(c=>{const cs=all('p').filter(p=>p.cult===c),pb=prev.find(b=>b.cult===c)||{};return{id:'bil-'+y+'-'+vslug(c),k:'v',annee:y,cult:c,surf:cs.length?String(Math.round(surfOf(cs)*100)/100).replace('.',','):(pb.surf||''),rdt:pb.rdt||'75',auto:pb.auto||'0'}});put(...nb);vy=y;render();toast('Récolte '+y+' créée')}
- else if(d.mk){if(e.target.checked){multi.add(d.mk);const r=get(d.mk);mSel.set(d.mk,new Set(r?applyOf(r).ps:[]))}else{multi.delete(d.mk);mSel.delete(d.mk)}render()}
+ else if(d.mk){if(e.target.checked){multi.add(d.mk);const r=get(d.mk);mSel.set(d.mk,new Set())}else{multi.delete(d.mk);mSel.delete(d.mk)}render()}
  else if(d.mps){const[l,pid]=d.mps.split('|');const st=mSel.get(l)||new Set();st.has(pid)?st.delete(pid):st.add(pid);mSel.set(l,st);render()}
  else if(d.newq){open({k:'q',un:'L'})}
  else if(d.sdtog){seedOn=!seedOn;render()}
