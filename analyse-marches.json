@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "genere": "2026-12-19T12:50",
+  "genere": "2026-12-19T14:00",
   "titre": "Marchés : cours du jeudi 17 décembre",
   "resume": "Marchés calmes avant les fêtes. Le blé paie mieux maintenant qu'à terme, les tourteaux restent stables.",
   "lignes": [
@@ -8,7 +8,7 @@
       "produit": "Blé tendre",
       "cle": "ble",
       "signal": "g",
-      "texte": "Rendu Rouen 235 € (déc.), 232,50 (janv.-mars), 228 (avr.-juin). Euronext sept. 2027 : 216,50. Le terme ne paie pas le stockage : vendre un lot 50 t du disponible plutôt qu'attendre."
+      "texte": "Euronext mars 2027 : 235,75 € (+3,75 le 18/12), mai 231,75, sept. 219. Le terme ne paie pas le stockage : vendre un lot 50 t plutôt qu'attendre."
     },
     {
       "produit": "Orge fourragère",
@@ -30,16 +30,16 @@
     }
   ],
   "prix": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "ble": {
-      "v": 235,
+      "v": 235.75,
       "m": {
-        "2027-01": 232.5,
-        "2027-02": 232.5,
-        "2027-03": 232.5,
-        "2027-04": 228,
-        "2027-05": 228,
-        "2027-06": 228
+        "2027-01": 235.75,
+        "2027-02": 235.75,
+        "2027-03": 235.75,
+        "2027-04": 231.75,
+        "2027-05": 231.75,
+        "2027-06": 219.0
       }
     },
     "orge": {
