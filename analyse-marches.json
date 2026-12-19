@@ -1,12 +1,66 @@
 {
   "date": "2026-12-19",
-  "genere": "2026-12-19T09:50",
+  "genere": "2026-12-19T10:05",
   "titre": "Marchés : cours du jeudi 17 décembre",
   "resume": "Marchés calmes avant les fêtes. Le blé paie mieux maintenant qu'à terme, les tourteaux restent stables.",
   "lignes": [
-    {"produit": "Blé tendre", "cle": "ble", "signal": "g", "texte": "Rendu Rouen 235 € (déc.), 232,50 (janv.-mars), 228 (avr.-juin). Euronext sept. 2027 : 216,50. Le terme ne paie pas le stockage : vendre une tranche du disponible plutôt qu'attendre."},
-    {"produit": "Orge fourragère", "cle": "orge", "signal": "y", "texte": "Rendu Rouen 196,50 € (janv.-mars), −2,50 sur la séance. Pas de signal net : garder pour l'atelier ou vendre au besoin."},
-    {"produit": "Tourteau de colza", "cle": "tc", "signal": "y", "texte": "Départ Rouen 343 €, stable. Pas de cotation à terme publiée : demander l'offre de votre fournisseur pour mars-juin."},
-    {"produit": "Tourteau de soja", "cle": "ts", "signal": "y", "texte": "Montoir 473 € (déc.), 471 € (janv.-avr.), stable sous 470 € sur l'échéance février. Couvrir les besoins proches seulement."}
-  ]
+    {
+      "produit": "Blé tendre",
+      "cle": "ble",
+      "signal": "g",
+      "texte": "Rendu Rouen 235 € (déc.), 232,50 (janv.-mars), 228 (avr.-juin). Euronext sept. 2027 : 216,50. Le terme ne paie pas le stockage : vendre une tranche du disponible plutôt qu'attendre."
+    },
+    {
+      "produit": "Orge fourragère",
+      "cle": "orge",
+      "signal": "y",
+      "texte": "Rendu Rouen 196,50 € (janv.-mars), −2,50 sur la séance. Pas de signal net : garder pour l'atelier ou vendre au besoin."
+    },
+    {
+      "produit": "Tourteau de colza",
+      "cle": "tc",
+      "signal": "y",
+      "texte": "Départ Rouen 343 €, stable. Pas de cotation à terme publiée : demander l'offre de votre fournisseur pour mars-juin."
+    },
+    {
+      "produit": "Tourteau de soja",
+      "cle": "ts",
+      "signal": "y",
+      "texte": "Montoir 473 € (déc.), 471 € (janv.-avr.), stable sous 470 € sur l'échéance février. Couvrir les besoins proches seulement."
+    }
+  ],
+  "prix": {
+    "date": "2026-12-17",
+    "ble": {
+      "v": 235,
+      "m": {
+        "2027-01": 232.5,
+        "2027-02": 232.5,
+        "2027-03": 232.5,
+        "2027-04": 228,
+        "2027-05": 228,
+        "2027-06": 228
+      }
+    },
+    "orge": {
+      "v": 196.5,
+      "m": {
+        "2027-01": 196.5,
+        "2027-02": 196.5,
+        "2027-03": 196.5
+      }
+    },
+    "tc": {
+      "v": 343
+    },
+    "ts": {
+      "v": 473,
+      "m": {
+        "2027-01": 471,
+        "2027-02": 471,
+        "2027-03": 471,
+        "2027-04": 471
+      }
+    }
+  }
 }
