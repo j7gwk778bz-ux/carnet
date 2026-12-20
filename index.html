@@ -214,6 +214,7 @@ details:is([data-ck="ap-ven"],[data-ck="ap-pai"],[data-ck="ap-eng"],[data-ck="ap
 .apg2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;align-items:start}.apg2>.apd{min-width:0}.apg2>.apd>summary{font-size:16px;padding:12px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.apg2>.apd[open]{grid-column:1/-1}.apg2>.apd[open]>summary{font-size:18px;padding:14px}
 .herdh{background:#fff4e6;border:1px solid #ffc078;color:#7a3e00}
 .chlst{margin:8px 0;border:1px solid var(--line);border-radius:10px;background:#fff}.chlst>summary{display:flex;align-items:center;gap:6px;padding:10px 10px;font-weight:700;cursor:pointer}.chgp{margin-left:auto;min-height:0!important;padding:3px 9px!important;border-radius:999px;border:1px solid #ced4da;background:#f8f9fa;font-size:15px}.chla{display:grid;grid-template-columns:auto 1fr;gap:0 8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #f1f3f5;padding:7px 10px;color:#000;min-height:0}.chla span{font-size:13px;color:#495057;text-align:right}.chla small{grid-column:1/-1;font-size:12px;color:#868e96}
+.gpmsg{background:#ebfbee;border:1px solid #8ce99a;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:14px}
 </style>
 </head>
 <body>
@@ -1006,6 +1007,7 @@ const gpShow=()=>{let o=$('gpov');if(!o){o=document.createElement('div');o.id='g
  if(!gpStep){o.innerHTML=`<div class="epsh rbsh"><div class="eph"><b class="grow">${bi(b)}</b><button type="button" class="epx" data-gpx="1">✕ Fermer</button></div><div class="gpch"><button type="button" class="pri" data-gpone="1">➕ Nouvel animal</button><button type="button" data-gpgo="1">📝 Saisie groupée<small>prix d'achat, poids, fournisseur, naissance… sur plusieurs animaux</small></button></div></div>`;return}
  const L=gpIn(b),C={};L.forEach(a=>{const k=+a.case>=1?+a.case:0;(C[k]=C[k]||[]).push(a)});const FL=[...new Set([...fourL0(),...all('n').map(a=>a.four).filter(Boolean)])].sort((a,c)=>a.localeCompare(c));
  o.innerHTML=`<div class="epsh rbsh gpsh"><div class="eph"><b class="grow">📝 Saisie groupée · ${bi(b)}${gpCamp?' · campagne '+esc(gpCamp):''}</b><button type="button" class="epx" data-gpx="1">✕ Fermer</button></div>
+ ${gpCamp?`<label class="btn herdbtn herdh" style="margin:4px 0 8px">📥 Cases depuis un fichier<small style="display:block;font-weight:400">Excel avec « Case 1 », « Case 2 »… en titre et les numéros en dessous</small><input type="file" id="gpCaseF" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label>`:''}
  <div class="s">1. Cochez les animaux (touchez une case pour cocher toute la case).</div>
  <div class="gpall"><button type="button" data-gpa="1">Tout cocher</button><button type="button" data-gpa="0">Tout décocher</button><b id="gpn"></b></div>
  <div class="gpl">${Object.keys(C).sort((x,y)=>(+x||99)-(+y||99)).map(k=>`<div class="gpc gpk${+k%2}" style="--gc:${GPCOL[(+k||0)%GPCOL.length]}"><button type="button" class="gpcs" data-gpc="${k}"><b>${+k?'Case '+k:'Sans case'}</b><small>${C[k].length} animaux · toucher pour tout cocher</small></button><div class="gpas">${C[k].map(a=>`<label class="gpa"><input type="checkbox" data-gpid="${esc(a.id)}" ${gpSel.has(a.id)?'checked':''}><span>${esc(a.num)}${a.pxa||a.dach?`<small>${a.pxa?esc(a.pxa)+' €':''}${a.pxa&&a.dach?' · ':''}${a.dach?esc(fd(a.dach).slice(0,5)):''}</small>`:''}</span></label>`).join('')}</div></div>`).join('')||'<div class="s">Aucun animal dans ce bâtiment.</div>'}</div>
@@ -1014,6 +1016,7 @@ const gpShow=()=>{let o=$('gpov');if(!o){o=document.createElement('div');o.id='g
  <label class="rbfl">Prix d'achat (€)<input id="gp-px" inputmode="decimal" autocomplete="off" placeholder="ex. 1250"></label><div class="gpmd"><label><input type="radio" name="gppm" value="a" checked> par animal</label><label><input type="radio" name="gppm" value="t"> total du lot, à diviser</label></div>
  <label class="rbfl">Poids d'achat (kg)<input id="gp-pd" inputmode="decimal" autocomplete="off" placeholder="ex. 320"></label><div class="gpmd"><label><input type="radio" name="gpdm" value="a" checked> par animal</label><label><input type="radio" name="gpdm" value="t"> total du lot, à diviser</label></div>
  <label class="rbfl">Date d'achat<small class="s" style="display:block;font-weight:400">début du coût alimentaire</small><input id="gp-da" type="date"></label><label class="rbfl">Date de naissance<input id="gp-na" type="date"></label>
+ <label class="rbfl">Case<input id="gp-ca" inputmode="numeric" autocomplete="off" placeholder="ex. 3"></label>
  <label class="rbfl">Note<input id="gp-no" autocomplete="off" placeholder="remplace la note"></label>
  <div class="rbfb"><button type="button" class="pri" data-gpok="1" id="gpok">Appliquer</button></div></div>`;gpCnt()};
 const gpCnt=()=>{const n=gpSel.size,e=$('gpn'),k=$('gpok');if(e)e.textContent=n+' coché'+(n>1?'s':'');if(k)k.textContent=n>1?'Appliquer à '+n+' animaux':'Appliquer à '+n+' animal'};
@@ -1027,13 +1030,17 @@ document.addEventListener('click',e=>{const gc=e.target.closest('[data-gpcamp]')
  if(d.gpok){const ids=[...gpSel],n=ids.length;if(!n){toast('Cochez au moins un animal');return}
   let four=$('gp-four').value;if(four==='__new')four=$('gp-fourn').value.trim();
   const rd=nm=>(document.querySelector(`#gpov input[name=${nm}]:checked`)||{}).value;
-  let px=num($('gp-px').value),pd=num($('gp-pd').value);const na=$('gp-na').value,da=$('gp-da').value,no=$('gp-no').value.trim();
+  let px=num($('gp-px').value),pd=num($('gp-pd').value);const na=$('gp-na').value,da=$('gp-da').value,no=$('gp-no').value.trim(),ca=String($('gp-ca').value||'').replace(/\D/g,'');
   if(px&&rd('gppm')==='t')px=px/n;if(pd&&rd('gpdm')==='t')pd=pd/n;
-  if(!four&&!px&&!pd&&!na&&!da&&!no){toast('Rien à appliquer');return}
-  const R=ids.map(id=>get(id)).filter(Boolean).map(a=>{const r={...a};if(four)r.four=four;if(px)r.pxa=String(Math.round(px));if(pd)r.pda=String(Math.round(pd));if(na)r.naiss=na;if(da)r.dach=da;if(no)r.note=no;return r});
+  if(!four&&!px&&!pd&&!na&&!da&&!no&&!ca){toast('Rien à appliquer');return}
+  const R=ids.map(id=>get(id)).filter(Boolean).map(a=>{const r={...a};if(four)r.four=four;if(px)r.pxa=String(Math.round(px));if(pd)r.pda=String(Math.round(pd));if(na)r.naiss=na;if(da)r.dach=da;if(no)r.note=no;if(ca)r.case=ca;return r});
   put(...R);toast(R.length+(R.length>1?' animaux modifiés':' animal modifié'));gpB=null;gpShow();return}
 },true);
 document.addEventListener('change',e=>{if(!e.target.closest('#gpov'))return;const id=e.target.dataset.gpid;if(id){e.target.checked?gpSel.add(id):gpSel.delete(id);gpCnt()}if(e.target.id==='gp-four'){const f=$('gp-fourn');f.hidden=e.target.value!=='__new';if(!f.hidden)f.focus()}});
+document.addEventListener('change',async e=>{if(e.target.id!=='gpCaseF')return;const f=e.target.files[0];e.target.value='';if(!f||gpB==null)return;let R=[];try{if(/\.xlsx$/i.test(f.name))R=await readXlsx(await f.arrayBuffer(),1);else{const t=new TextDecoder('utf-8').decode(await f.arrayBuffer());const sp=t.includes(';')?';':t.includes('\t')?'\t':',';R=t.split(/\r?\n/).map(l=>l.split(sp))}}catch(err){toast('Fichier illisible');return}
+ const cur={},M=new Map();R.forEach(r=>r.forEach((v,i)=>{v=String(v==null?'':v).trim();if(!v)return;const m=v.match(/^case\s*(\d+)/i);if(m){cur[i]=m[1];return}if(cur[i]!=null){const n=travN(v);if(n)M.set(n,cur[i])}}));if(!M.size){toast('Aucune case trouvée dans ce fichier');return}
+ const L=gpIn(gpB),out=[],seen=new Set();L.forEach(a=>{const k=travN(a.num);if(M.has(k)){seen.add(k);if(String(a.case||'')!==M.get(k))out.push({...a,case:M.get(k)})}});const miss=[...M.keys()].filter(k=>!seen.has(k));if(out.length)put(...out);gpShow();
+ const msg=`✓ ${out.length} animau${out.length>1?'x':''} rangé${out.length>1?'s':''} dans leur case${miss.length?` · ${miss.length} numéro${miss.length>1?'s':''} du fichier introuvable${miss.length>1?'s':''} dans cette campagne : ${miss.join(', ')}`:''}`;toast(`${out.length} animaux rangés`);const sh=document.querySelector('#gpov .gpsh');if(sh){const d=document.createElement('div');d.className='gpmsg';d.textContent=msg;sh.querySelector('.eph').after(d)}});
 let chFil='';
 const chAvg=(b,c,A,Vt)=>{const cur=campOf(today())===c;
  const An=all('n').filter(a=>a.bat===b&&anCamp(a)===c);
