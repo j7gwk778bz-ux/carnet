@@ -1,5 +1,5 @@
 // Garde l'appli en cache pour qu'elle s'ouvre sans réseau. Changer VERSION à chaque mise à jour.
-const VERSION = 'carnet-v608';
+const VERSION = 'carnet-v609';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== VERSION).map(n => caches.delete(n)))).then(() => self.clients.claim())));
