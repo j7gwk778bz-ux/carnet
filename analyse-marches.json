@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-19",
-  "genere": "2026-12-19T14:00",
-  "titre": "Marchés : cours du jeudi 17 décembre",
-  "resume": "Marchés calmes avant les fêtes. Le blé paie mieux maintenant qu'à terme, les tourteaux restent stables.",
+  "date": "2026-12-21",
+  "genere": "2026-12-21T06:50",
+  "titre": "Marchés : cours du vendredi 18 décembre",
+  "resume": "Pas de nouvelle séance depuis vendredi 18 décembre : le blé Euronext a fini en hausse, l'orge reste au dernier cours connu et le tourteau de colza se raffermit.",
   "lignes": [
     {
       "produit": "Blé tendre",
       "cle": "ble",
       "signal": "g",
-      "texte": "Euronext mars 2027 : 235,75 € (+3,75 le 18/12), mai 231,75, sept. 219. Le terme ne paie pas le stockage : vendre un lot 50 t plutôt qu'attendre."
+      "texte": "Euronext mars 2027 : 235,75 € (+3,75 le 18/12), mai 231,75, sept. 219. Le rebond rend la vente proche intéressante, le terme récolte 2027 paie moins."
     },
     {
       "produit": "Orge fourragère",
       "cle": "orge",
       "signal": "y",
-      "texte": "Rendu Rouen 196,50 € (janv.-mars), −2,50 sur la séance. Pas de signal net : garder pour l'atelier ou vendre au besoin."
+      "texte": "Rendu Rouen 196,50 € (janv.-mars), dernier cours connu, pas de nouvelle cotation publiée. Pas de signal net : vendre au besoin seulement."
     },
     {
       "produit": "Tourteau de colza",
       "cle": "tc",
       "signal": "y",
-      "texte": "Départ Rouen 343 €, stable. Pas de cotation à terme publiée : demander l'offre de votre fournisseur pour mars-juin."
+      "texte": "Départ Rouen 352 € (+9), en hausse. Pas d'urgence à acheter au-delà des besoins proches."
     },
     {
       "produit": "Tourteau de soja",
       "cle": "ts",
       "signal": "y",
-      "texte": "Montoir 473 € (déc.), 471 € (janv.-avr.), stable sous 470 € sur l'échéance février. Couvrir les besoins proches seulement."
+      "texte": "Montoir 472 € comptant, 471 € sur janv.-avr. (dernier connu). Marché stable : couvrir les besoins proches seulement."
     }
   ],
   "prix": {
@@ -51,10 +51,10 @@
       }
     },
     "tc": {
-      "v": 343
+      "v": 352
     },
     "ts": {
-      "v": 473,
+      "v": 472,
       "m": {
         "2027-01": 471,
         "2027-02": 471,
@@ -66,31 +66,11 @@
   "euronext": {
     "date": "2026-12-18",
     "ble": [
-      [
-        "2027-03",
-        235.75,
-        3.75
-      ],
-      [
-        "2027-05",
-        231.75,
-        3.75
-      ],
-      [
-        "2027-09",
-        219.0,
-        2.5
-      ],
-      [
-        "2027-12",
-        224.25,
-        2.5
-      ],
-      [
-        "2028-03",
-        228.5,
-        2.75
-      ]
+      ["2027-03", 235.75, 3.75],
+      ["2027-05", 231.75, 3.75],
+      ["2027-09", 219.0, 2.5],
+      ["2027-12", 224.25, 2.5],
+      ["2028-03", 228.5, 2.75]
     ]
   }
 }
