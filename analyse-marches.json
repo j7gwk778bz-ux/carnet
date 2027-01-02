@@ -1,76 +1,23 @@
 {
-  "date": "2026-12-21",
-  "genere": "2026-12-21T06:50",
-  "titre": "Marchés : cours du vendredi 18 décembre",
-  "resume": "Pas de nouvelle séance depuis vendredi 18 décembre : le blé Euronext a fini en hausse, l'orge reste au dernier cours connu et le tourteau de colza se raffermit.",
+  "date": "2027-01-02",
+  "genere": "2027-01-02T19:15",
+  "titre": "Marchés : cours du jeudi 31 décembre",
+  "resume": "Dernière séance le jeudi 31 décembre (pas de cotation le 1er janvier) : le blé Euronext recule, l'orge se tient, les tourteaux restent fermes.",
   "lignes": [
-    {
-      "produit": "Blé tendre",
-      "cle": "ble",
-      "signal": "g",
-      "texte": "Euronext mars 2027 : 235,75 € (+3,75 le 18/12), mai 231,75, sept. 219. Le rebond rend la vente proche intéressante, le terme récolte 2027 paie moins."
-    },
-    {
-      "produit": "Orge fourragère",
-      "cle": "orge",
-      "signal": "y",
-      "texte": "Rendu Rouen 196,50 € (janv.-mars), dernier cours connu, pas de nouvelle cotation publiée. Pas de signal net : vendre au besoin seulement."
-    },
-    {
-      "produit": "Tourteau de colza",
-      "cle": "tc",
-      "signal": "y",
-      "texte": "Départ Rouen 352 € (+9), en hausse. Pas d'urgence à acheter au-delà des besoins proches."
-    },
-    {
-      "produit": "Tourteau de soja",
-      "cle": "ts",
-      "signal": "y",
-      "texte": "Montoir 472 € comptant, 471 € sur janv.-avr. (dernier connu). Marché stable : couvrir les besoins proches seulement."
-    }
+    {"produit": "Blé tendre", "cle": "ble", "signal": "y", "texte": "Euronext mars 2027 : 235,25 € (-2,50 le 31/12), mai 231,50, sept. 220,25. Le marché recule : pas d'urgence à ajouter une vente."},
+    {"produit": "Orge fourragère", "cle": "orge", "signal": "y", "texte": "Rendu Rouen 202 € sur janv.-mars, en hausse depuis le 18/12. Vendre au besoin seulement."},
+    {"produit": "Tourteau de colza", "cle": "tc", "signal": "y", "texte": "Départ Rouen 359 €, stable à un niveau élevé. Couvrir seulement les besoins proches."},
+    {"produit": "Tourteau de soja", "cle": "ts", "signal": "y", "texte": "Montoir 485 € (+2), en hausse. Se limiter au strict nécessaire."}
   ],
   "prix": {
-    "date": "2026-12-18",
-    "ble": {
-      "v": 235.75,
-      "m": {
-        "2027-01": 235.75,
-        "2027-02": 235.75,
-        "2027-03": 235.75,
-        "2027-04": 231.75,
-        "2027-05": 231.75,
-        "2027-06": 219.0
-      }
-    },
-    "orge": {
-      "v": 196.5,
-      "m": {
-        "2027-01": 196.5,
-        "2027-02": 196.5,
-        "2027-03": 196.5
-      }
-    },
-    "tc": {
-      "v": 352
-    },
-    "ts": {
-      "v": 472,
-      "m": {
-        "2027-01": 471,
-        "2027-02": 471,
-        "2027-03": 471,
-        "2027-04": 471
-      }
-    }
+    "date": "2026-12-31",
+    "ble": {"v": 235.25, "m": {"2027-02": 235.25, "2027-03": 235.25, "2027-04": 231.5, "2027-05": 231.5, "2027-06": 220.25, "2027-07": 220.25}},
+    "orge": {"v": 202, "m": {"2027-02": 202, "2027-03": 202}},
+    "tc": {"v": 359},
+    "ts": {"v": 485}
   },
   "euronext": {
-    "date": "2026-12-18",
-    "ble": [
-      ["2027-03", 235.75, 3.75],
-      ["2027-05", 231.75, 3.75],
-      ["2027-09", 219.0, 2.5],
-      ["2027-12", 224.25, 2.5],
-      ["2028-03", 228.5, 2.75]
-    ]
+    "date": "2026-12-31",
+    "ble": [["2027-03", 235.25, -2.5], ["2027-05", 231.5, -2.0], ["2027-09", 220.25, -0.75]]
   }
 }
